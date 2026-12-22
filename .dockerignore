@@ -1,0 +1,11 @@
+venv/
+.git/
+.gitignore
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+*.pyc
+.flake8
+.bandit
+test_app.py
