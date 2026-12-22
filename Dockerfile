@@ -10,7 +10,7 @@ WORKDIR /app
 
 COPY requirements.txt .
 
-# Install dependencies and then immediately uninstall setuptools to eliminate CVEs
+# Install dependencies and remove setuptools to minimize attack surface
 RUN pip install --no-cache-dir -r requirements.txt && \
     pip uninstall -y setuptools
 
