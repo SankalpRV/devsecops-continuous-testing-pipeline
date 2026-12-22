@@ -2,9 +2,9 @@ from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
+
 # -------------------------------------------------------------
 # HEALTH CHECK ENDPOINT
-# Used by Kubernetes, AWS ALB, or monitoring tools (e.g. Datadog)
 # -------------------------------------------------------------
 @app.route('/health', methods=['GET'])
 def health_check():
@@ -14,15 +14,14 @@ def health_check():
         "version": "1.0.0"
     }), 200
 
+
 # -------------------------------------------------------------
 # BUSINESS LOGIC: Calculate tax & final total
-# Demonstrates data validation and standard error responses (400)
 # -------------------------------------------------------------
 @app.route('/api/calculate', methods=['POST'])
 def calculate_tax():
     data = request.get_json()
 
-    # Input validation: check if payload exists and contains required keys
     if not data or 'amount' not in data or 'tax_rate' not in data:
         return jsonify({
             "error": "Invalid input. 'amount' and 'tax_rate' are required."
@@ -50,6 +49,7 @@ def calculate_tax():
         "tax_amount": tax_amount,
         "total": total
     }), 200
+
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)

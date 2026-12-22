@@ -1,0 +1,15 @@
+[flake8]
+# Maximum allowed line length
+max-line-length = 100
+
+# Directories and patterns to completely ignore
+exclude = 
+    venv,
+    __pycache__,
+    .git,
+    .pytest_cache
+
+# Show the specific error code and exact source code line
+show-source = True
+statistics = True
+count = True
