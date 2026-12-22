@@ -1,10 +1,11 @@
+cat << 'EOF' > README.md
 # Automated DevSecOps Continuous Testing & Security Pipeline
 
-[![DevSecOps Pipeline](https://github.com/SankalpRV/devsecops-continuous-testing-pipeline/actions/workflows/devsecops-pipeline.yml/badge.svg)](https://github.com/SankalpRV/devsecops-continuous-testing-pipeline/actions)
-![Python Version](https://img.shields.io/badge/python-3.10-blue.svg)
-![Docker](https://img.shields.io/badge/docker-hardened-2496ED.svg)
-![Trivy Scan](https://img.shields.io/badge/trivy-zero--cve-green.svg)
-![Pytest](https://img.shields.io/badge/pytest-passing-success.svg)
+[![DevSecOps Pipeline](https://github.com)](https://github.com)
+![Python Version](https://shields.io)
+![Docker](https://shields.io)
+![Trivy Scan](https://shields.io)
+![Pytest](https://shields.io)
 
 An enterprise-grade, shift-left **DevSecOps & Continuous Testing CI/CD Pipeline** built with Python (Flask), Pytest, Flake8, Bandit SAST, Docker, and Trivy, automated via GitHub Actions.
 
@@ -14,21 +15,21 @@ An enterprise-grade, shift-left **DevSecOps & Continuous Testing CI/CD Pipeline*
 
 ```mermaid
 graph TD
-    A[👨‍💻 Code Push / PR] --> B[GitHub Actions Runner]
+    A["👨‍💻 Code Push / PR"] --> B["GitHub Actions Runner"]
 
-    subgraph Job 1: Quality, SAST & Testing Gate
-        B --> C[1. Flake8 Linting & PEP 8 Check]
-        C -->|Pass| D[2. Bandit Static Code Security Scan SAST]
-        D -->|Pass| E[3. Pytest Automated Suite with Code Coverage]
+    subgraph job1 ["Job 1: Quality, SAST & Testing Gate"]
+        B --> C["1. Flake8 Linting & PEP 8 Check"]
+        C -->|Pass| D["2. Bandit Static Code Security Scan SAST"]
+        D -->|Pass| E["3. Pytest Automated Suite with Code Coverage"]
     end
 
-    subgraph Job 2: Container Security & Supply Chain Gate
-        E -->|Pass| F[4. Build Hardened Docker Image]
-        F --> G[5. Trivy CVE & Vulnerability Scan]
-        G -->|Zero Critical CVEs| H[🚀 Build Success / Ready for Production]
+    subgraph job2 ["Job 2: Container Security & Supply Chain Gate"]
+        E -->|Pass| F["4. Build Hardened Docker Image"]
+        F --> G["5. Trivy CVE & Vulnerability Scan"]
+        G -->|Zero Critical CVEs| H["🚀 Build Success / Ready for Production"]
     end
 
-    C -->|Fail| X[❌ Build Terminated]
+    C -->|Fail| X["❌ Build Terminated"]
     D -->|Fail| X
     E -->|Fail| X
     G -->|Critical CVE Detected| X
@@ -69,3 +70,4 @@ trivy image --severity HIGH,CRITICAL payment-calculator-api:local
 | :--- | :--- | :--- | :--- |
 | `GET` | `/health` | Service health check | `N/A` |
 | `POST` | `/api/calculate` | Calculates tax and total | `{"amount": 100, "tax_rate": 15}` |
+EOF
