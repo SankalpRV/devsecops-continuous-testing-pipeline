@@ -1,0 +1,16 @@
+# Scan both OS packages and application language dependencies
+scan:
+  scanners:
+    - vuln
+    - misconfig
+
+# Filter vulnerabilities: only report High and Critical
+severity:
+  - HIGH
+  - CRITICAL
+
+# Do not waste time reporting vulnerabilities that have no vendor fix available yet
+ignore-unfixed: true
+
+# Formatting
+format: table

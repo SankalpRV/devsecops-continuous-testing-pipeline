@@ -1,0 +1,9 @@
+[bandit]
+# Recursively scan files
+recursive = True
+
+# Exclude test files and virtual environments from security scanning
+exclude = /venv,/test_app.py,/.pytest_cache
+
+# Focus on Medium and High confidence/severity issues
+skips = B101
